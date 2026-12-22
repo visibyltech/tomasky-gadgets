@@ -45,3 +45,8 @@
     scroll-behavior: auto;
   }
 }
+
+
+/* Brighter premium hero + orange accent polish */
+.category-tile { isolation: isolate; }
+.category-tile img { transition: transform .5s ease, opacity .35s ease; }
