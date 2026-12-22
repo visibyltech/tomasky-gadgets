@@ -1,0 +1,6 @@
+{
+  "name": "Tomasky Gadgets & Accessories",
+  "description": "Premium electronics e-commerce platform for Tomasky Gadgets & Accessories, Victoria Island, Lagos — featuring 629+ brand-new and UK-used phones, laptops, audio, power, wearables, Paystack, CredPal BNPL, and Pay Small Small installments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

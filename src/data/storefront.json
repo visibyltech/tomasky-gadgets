@@ -1,0 +1,324 @@
+{
+  "sourceSite": "https://www.tomaskygadgets.com",
+  "extractedAt": "2026-12-22T10:37:50.719Z",
+  "totalProducts": 629,
+  "brandNewCount": 477,
+  "ukUsedCount": 152,
+  "under50kCount": 60,
+  "under10kCount": 9,
+  "minPrice": 1252,
+  "maxPrice": 9130000,
+  "categories": [
+    {
+      "slug": "phones",
+      "name": "Phones",
+      "count": 284
+    },
+    {
+      "slug": "laptops",
+      "name": "Laptops",
+      "count": 94
+    },
+    {
+      "slug": "accessories",
+      "name": "Accessories",
+      "count": 101
+    },
+    {
+      "slug": "power",
+      "name": "Power",
+      "count": 52
+    },
+    {
+      "slug": "audio",
+      "name": "Audio",
+      "count": 65
+    },
+    {
+      "slug": "wearables",
+      "name": "Wearables",
+      "count": 33
+    }
+  ],
+  "brands": [
+    {
+      "name": "Apple",
+      "count": 143
+    },
+    {
+      "name": "Samsung",
+      "count": 120
+    },
+    {
+      "name": "HP",
+      "count": 34
+    },
+    {
+      "name": "Google",
+      "count": 31
+    },
+    {
+      "name": "Other",
+      "count": 26
+    },
+    {
+      "name": "UGREEN",
+      "count": 25
+    },
+    {
+      "name": "Sony",
+      "count": 23
+    },
+    {
+      "name": "Xiaomi",
+      "count": 22
+    },
+    {
+      "name": "Realex",
+      "count": 21
+    },
+    {
+      "name": "OH Mobility",
+      "count": 21
+    },
+    {
+      "name": "TECNO",
+      "count": 18
+    },
+    {
+      "name": "Canon",
+      "count": 17
+    },
+    {
+      "name": "Zealot",
+      "count": 11
+    },
+    {
+      "name": "JBL",
+      "count": 10
+    },
+    {
+      "name": "Infinix",
+      "count": 9
+    },
+    {
+      "name": "itel",
+      "count": 9
+    },
+    {
+      "name": "OPPO",
+      "count": 8
+    },
+    {
+      "name": "Dell",
+      "count": 8
+    },
+    {
+      "name": "MSI",
+      "count": 6
+    },
+    {
+      "name": "vivo",
+      "count": 5
+    },
+    {
+      "name": "Realme",
+      "count": 4
+    },
+    {
+      "name": "ASUS",
+      "count": 4
+    },
+    {
+      "name": "Lenovo",
+      "count": 4
+    },
+    {
+      "name": "Alienware",
+      "count": 4
+    },
+    {
+      "name": "ZTE",
+      "count": 3
+    },
+    {
+      "name": "Microsoft",
+      "count": 3
+    },
+    {
+      "name": "Ubisoft",
+      "count": 3
+    },
+    {
+      "name": "Voosas",
+      "count": 3
+    },
+    {
+      "name": "Green Lion",
+      "count": 2
+    },
+    {
+      "name": "Bebe",
+      "count": 2
+    },
+    {
+      "name": "Huawei",
+      "count": 2
+    },
+    {
+      "name": "Acer",
+      "count": 2
+    },
+    {
+      "name": "2K",
+      "count": 2
+    },
+    {
+      "name": "Nintendo",
+      "count": 2
+    },
+    {
+      "name": "MTN",
+      "count": 2
+    },
+    {
+      "name": "Satellite",
+      "count": 2
+    },
+    {
+      "name": "Nokia",
+      "count": 1
+    },
+    {
+      "name": "Amazon",
+      "count": 1
+    },
+    {
+      "name": "Atfly",
+      "count": 1
+    },
+    {
+      "name": "Starlink",
+      "count": 1
+    },
+    {
+      "name": "Meta",
+      "count": 1
+    },
+    {
+      "name": "Backbone",
+      "count": 1
+    },
+    {
+      "name": "EA Sports",
+      "count": 1
+    },
+    {
+      "name": "DJI",
+      "count": 1
+    },
+    {
+      "name": "Merak",
+      "count": 1
+    },
+    {
+      "name": "Bontel",
+      "count": 1
+    },
+    {
+      "name": "Anker",
+      "count": 1
+    },
+    {
+      "name": "Hollyland",
+      "count": 1
+    },
+    {
+      "name": "Harman Kardon",
+      "count": 1
+    },
+    {
+      "name": "Boya",
+      "count": 1
+    },
+    {
+      "name": "Oraimo",
+      "count": 1
+    },
+    {
+      "name": "Mikorean",
+      "count": 1
+    },
+    {
+      "name": "Katlos",
+      "count": 1
+    },
+    {
+      "name": "Garmin",
+      "count": 1
+    }
+  ],
+  "featuredSlugs": [
+    "apple-iphone-17-pro-256gb-cosmic-orange",
+    "apple-iphone-duo",
+    "apple-airpods-max-2",
+    "apple-macbook-air-13-inch-m5-16gb-512gb-2026",
+    "apple-magic-mouse-usb-c-white"
+  ],
+  "newArrivalSlugs": [
+    "uk-used-samsung-fold-3",
+    "uk-used-samsung-s10-plus",
+    "uk-used-samsung-s20",
+    "uk-used-samsung-s25-plus",
+    "uk-used-samsung-flip-6",
+    "uk-used-samsung-s20-fe",
+    "uk-used-samsung-s10e",
+    "uk-used-samsung-s20-ultra",
+    "uk-used-samsung-s8"
+  ],
+  "sampleBrandsPageFound": true,
+  "contact": {
+    "businessName": "Tomasky Gadgets & Accessories",
+    "tagline": "Switched on.",
+    "phoneDisplay": "0705 555 6108",
+    "phoneHref": "tel:+2347055556108",
+    "whatsappNumber": "2347055556108",
+    "whatsappUrl": "https://wa.me/2347055556108",
+    "email": "tomaskygadgets@gmail.com",
+    "address": "No. 5 Saka Tinubu Street, Victoria Island, Lagos, Nigeria",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=No.%205%20Saka%20Tinubu%20Street%2C%20Victoria%20Island%2C%20Lagos",
+    "hours": "Mon – Sat: 9:00 AM – 7:00 PM"
+  },
+  "homeBannerImages": [
+    {
+      "slug": "uk-used-samsung-fold-3",
+      "name": "Samsung Z Fold 3",
+      "image": "https://media.tomaskygadgets.com/products/020158d7-3cc2-4f44-aca7-73cc7a9c6bef/20164e11-11b3-4250-9a86-8053f0ddb814-1600.webp"
+    },
+    {
+      "slug": "uk-used-samsung-s10-plus",
+      "name": "Samsung S10+",
+      "image": "https://media.tomaskygadgets.com/products/1e5de6a1-7e0e-45b9-b8a8-3ced0ec204ab/dfd0195f-3d3b-4807-83b0-60a408e5677b-1600.webp"
+    },
+    {
+      "slug": "uk-used-samsung-s20",
+      "name": "Samsung S20",
+      "image": "https://media.tomaskygadgets.com/products/2e2431d7-27a3-435e-af06-347d848027b7/be2f8e29-35f6-4984-a121-61e09fc97234-1600.webp"
+    },
+    {
+      "slug": "uk-used-samsung-s25-plus",
+      "name": "Samsung S25+",
+      "image": "https://media.tomaskygadgets.com/products/3985266a-06fc-4250-854c-4928dfa4b1f4/7d1722d8-bb87-49f9-98e0-37faadd4bf4f-1600.webp"
+    },
+    {
+      "slug": "uk-used-samsung-flip-6",
+      "name": "Samsung Flip 6",
+      "image": "https://media.tomaskygadgets.com/products/3f989f90-f231-4e57-8c85-53a34df83f95/be64144e-c95c-40cf-9e5f-1403bc5610cf-1600.webp"
+    },
+    {
+      "slug": "uk-used-samsung-s20-fe",
+      "name": "Samsung S20 FE",
+      "image": "https://media.tomaskygadgets.com/products/46b57715-f17e-4e7d-b0b5-02b22b0a73f1/92e5a8b2-1720-4f65-80ff-ec1c61ebb02d-1600.webp"
+    }
+  ]
+}

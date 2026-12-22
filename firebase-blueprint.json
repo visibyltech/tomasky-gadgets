@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted administrator account record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "super_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile and delivery contact details (PII isolated to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer e-commerce order synced with payment gateways.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "deliveryMethod": { "type": "string", "enum": ["delivery", "pickup"] },
+        "deliveryAddress": { "type": "string", "maxLength": 300 },
+        "deliveryZone": { "type": "string", "maxLength": 100 },
+        "itemsCount": { "type": "integer" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountCode": { "type": "string", "maxLength": 40 },
+        "discountAmount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["paystack", "credpal", "pay_small_small", "pay_on_pickup"] },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "paymentStatus": { "type": "string", "enum": ["pending", "awaiting_verification", "paid", "failed", "refunded"] },
+        "fulfillmentStatus": { "type": "string", "enum": ["placed", "confirmed", "processing", "shipped", "delivered", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "customerPhone", "deliveryMethod", "itemsCount", "items", "subtotal", "discountAmount", "shippingFee", "totalAmount", "paymentMethod", "paymentStatus", "fulfillmentStatus", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Payment gateway transaction audit record for Paystack and CredPal.",
+      "type": "object",
+      "properties": {
+        "reference": { "type": "string", "maxLength": 120 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "planId": { "type": "string", "maxLength": 128 },
+        "provider": { "type": "string", "enum": ["paystack", "credpal"] },
+        "purpose": { "type": "string", "enum": ["full_order", "installment_deposit", "installment_repayment"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["NGN"] },
+        "status": { "type": "string", "enum": ["initialized", "pending_config", "verified", "failed", "abandoned"] },
+        "channel": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reference", "userId", "provider", "purpose", "amount", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "InstallmentPlan": {
+      "title": "InstallmentPlan",
+      "description": "Pay Small Small installment application and repayment tracking record.",
+      "type": "object",
+      "properties": {
+        "planNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "employmentOrBusiness": { "type": "string", "maxLength": 160 },
+        "productId": { "type": "string", "maxLength": 160 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "productImage": { "type": "string", "maxLength": 500 },
+        "variantTitle": { "type": "string", "maxLength": 120 },
+        "productPrice": { "type": "number" },
+        "depositPercent": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "financedPrincipal": { "type": "number" },
+        "feeRate": { "type": "number" },
+        "feeAmount": { "type": "number" },
+        "totalRepayment": { "type": "number" },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly"] },
+        "installmentCount": { "type": "integer" },
+        "installmentAmount": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "outstandingBalance": { "type": "number" },
+        "nextDueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending_review", "approved", "active", "completed", "rejected", "cancelled"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "termsAccepted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["planNumber", "userId", "customerName", "customerEmail", "customerPhone", "productId", "productName", "productPrice", "depositPercent", "depositAmount", "financedPrincipal", "feeRate", "feeAmount", "totalRepayment", "frequency", "installmentCount", "installmentAmount", "amountPaid", "outstandingBalance", "status", "termsAccepted", "createdAt", "updatedAt"]
+    },
+    "InstallmentPayment": {
+      "title": "InstallmentPayment",
+      "description": "Individual payment schedule row under an installment plan.",
+      "type": "object",
+      "properties": {
+        "planId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "installmentNumber": { "type": "integer" },
+        "label": { "type": "string", "maxLength": 80 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["upcoming", "due", "paid", "overdue"] },
+        "reference": { "type": "string", "maxLength": 120 },
+        "paidAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["planId", "userId", "installmentNumber", "label", "dueDate", "amount", "status", "createdAt"]
+    },
+    "CatalogOverride": {
+      "title": "CatalogOverride",
+      "description": "Admin-managed product override or custom catalog item layered over the migrated 629-item catalog.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 240 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "enum": ["phones", "laptops", "accessories", "power", "audio", "wearables"] },
+        "condition": { "type": "string", "enum": ["brand_new", "uk_used"] },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "stock": { "type": "integer" },
+        "inStock": { "type": "boolean" },
+        "image": { "type": "string", "maxLength": 600 },
+        "shortDescription": { "type": "string", "maxLength": 800 },
+        "deleted": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "brand", "category", "condition", "price", "stock", "inStock", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Publicly readable store contact info, shipping zones, banners, and installment configuration editable by admin.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 120 },
+        "phoneDisplay": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "mapsUrl": { "type": "string", "maxLength": 500 },
+        "hours": { "type": "string", "maxLength": 120 },
+        "promoBannerText": { "type": "string", "maxLength": 240 },
+        "heroTitle": { "type": "string", "maxLength": 120 },
+        "heroSubtitle": { "type": "string", "maxLength": 280 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "phoneDisplay", "whatsappNumber", "email", "address", "updatedAt"]
+    },
+    "DiscountCode": {
+      "title": "DiscountCode",
+      "description": "Promotional discount code managed by admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "type", "value", "minOrder", "active", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Customer inquiry sent from the contact/support form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/Admin" }, "description": "Admin role lookup documents." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Customer profiles and delivery PII." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders and fulfillment state." },
+    "/transactions/{txId}": { "schema": { "$ref": "#/entities/Transaction" }, "description": "Paystack and CredPal transaction logs." },
+    "/installments/{planId}": { "schema": { "$ref": "#/entities/InstallmentPlan" }, "description": "Pay Small Small applications and schedules." },
+    "/installments/{planId}/payments/{paymentId}": { "schema": { "$ref": "#/entities/InstallmentPayment" }, "description": "Individual installment schedule rows." },
+    "/catalogOverrides/{productId}": { "schema": { "$ref": "#/entities/CatalogOverride" }, "description": "Admin catalog edits and additions." },
+    "/settings/{docId}": { "schema": { "$ref": "#/entities/StoreSettings" }, "description": "Storefront configuration and contact settings." },
+    "/discounts/{code}": { "schema": { "$ref": "#/entities/DiscountCode" }, "description": "Promo codes." },
+    "/supportMessages/{messageId}": { "schema": { "$ref": "#/entities/SupportMessage" }, "description": "Customer support inquiries." }
+  }
+}
