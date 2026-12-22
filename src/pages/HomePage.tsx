@@ -100,27 +100,19 @@ export const HomePage: React.FC = () => {
       <section className="relative isolate overflow-hidden border-b border-orange-100 bg-gradient-to-r from-[#fff4e8] via-white to-[#ffe1c6] text-[#151515]">
         {activeHero && (
           <div key={activeHero.slug} className="absolute inset-0 -z-10">
-            <img src={activeHero.imageLarge || activeHero.image} alt="" className="h-full w-full object-contain object-right opacity-35 transition-opacity duration-700 sm:object-cover sm:object-right" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#fff7ed] via-[#fff7ed]/90 to-white/25" />
+            <img src={activeHero.imageLarge || activeHero.image} alt="" className="h-full w-full object-contain object-right opacity-25 transition-opacity duration-700 sm:object-cover sm:object-right" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#fff7ed]/85 via-[#fff7ed]/55 to-white/10" />
           </div>
         )}
-        <div className="mx-auto flex min-h-[300px] max-w-[1440px] items-center px-4 py-8 sm:min-h-[350px] sm:px-6 sm:py-10 lg:px-10">
+        <div className="mx-auto flex min-h-[250px] max-w-[1440px] items-center px-4 py-6 sm:min-h-[300px] sm:px-6 sm:py-8 lg:px-10">
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#d94e00]">Tomasky Gadgets · Victoria Island, Lagos</p>
             <h1 className="mt-3 max-w-xl text-balance text-3xl font-extrabold leading-tight tracking-tight text-[#151515] sm:text-5xl">{settings.heroTitle}</h1>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-neutral-700 sm:text-base">{settings.heroSubtitle}</p>
-            {activeHero && <div className="mt-4 rounded-xl border border-white/70 bg-white/75 px-4 py-2.5 shadow-sm backdrop-blur-sm">
-              <p className="text-xs font-semibold text-[#d94e00]">{activeHero.brand} · {activeHero.condition === 'uk_used' ? 'UK Used' : 'Brand New'}</p>
-              <p className="mt-0.5 text-sm font-bold text-[#171717] sm:text-base">{activeHero.name} <span className="ml-2 font-mono text-[#d94e00]">{formatNaira(activeHero.price)}</span></p>
-            </div>}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => navigate({ view: 'shop' })} className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#f25c05] px-5 text-sm font-bold text-white shadow-md transition hover:bg-[#d94e00]">Shop All Gadgets <ArrowRight className="h-4 w-4" /></button>
               <button type="button" onClick={() => navigate({ view: 'installments' })} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#e7b58e] bg-white/90 px-5 text-sm font-bold text-[#252525] transition hover:border-[#f25c05]">Pay Small Small</button>
-              <div className="ml-1 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-2">
-                {heroProducts.map((hp, i) => <button key={hp.slug} type="button" onClick={() => setHeroIdx(i)} aria-label={`Show ${hp.name}`} className={`h-2 rounded-full transition-all ${i === heroIdx ? 'w-6 bg-[#f25c05]' : 'w-2 bg-neutral-400'}`} />)}
-              </div>
             </div>
-            <p className="mt-4 text-xs font-medium text-neutral-600">{products.length} gadgets · Brand New & UK Used · Flexible payment options</p>
           </div>
         </div>
       </section>
