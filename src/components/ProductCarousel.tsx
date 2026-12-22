@@ -48,9 +48,9 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({
   if (products.length === 0) return null;
 
   return (
-    <section className={tone === 'muted' ? 'bg-[#F7F7F5] py-14 sm:py-20' : 'bg-white py-14 sm:py-20'}>
+    <section className={tone === 'muted' ? 'bg-[#FFF4EC] py-9 sm:py-12' : 'bg-white py-9 sm:py-12'}>
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="mb-8 flex items-end justify-between gap-4">
+        <div className="mb-5 flex items-end justify-between gap-4">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
               {title}
@@ -95,7 +95,7 @@ export const ProductCarousel: React.FC<ProductCarouselProps> = ({
         <div
           ref={trackRef}
           onScroll={updateScrollState}
-          className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:gap-6"
+          className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-2xl border border-[#F0D8C8] bg-white/70 p-3 pb-3 shadow-sm sm:gap-4 sm:p-4"
         >
           {products.map((product) => (
             <ProductCard key={product.slug} product={product} compact />
