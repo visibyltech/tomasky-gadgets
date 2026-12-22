@@ -18,7 +18,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
   return (
     <article
       className={`group flex h-full flex-col ${
-        compact ? 'w-[210px] sm:w-[248px] lg:w-[268px] shrink-0 snap-start' : 'w-full'
+        compact ? 'w-[170px] sm:w-[205px] lg:w-[220px] shrink-0 snap-start' : 'w-full'
       }`}
     >
       {/* Crisp uniform image container */}
@@ -63,8 +63,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
       </div>
 
       {/* Zero-pill clean typographic metadata */}
-      <div className="mt-3.5 flex flex-1 flex-col">
-        <p className="truncate text-[12px] font-medium text-neutral-500">
+      <div className="mt-2 flex flex-1 flex-col">
+        <p className="truncate text-[10px] font-medium text-neutral-500">
           {product.brand}
           <span aria-hidden="true" className="mx-1.5 text-neutral-300">
             ·
@@ -74,7 +74,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
           </span>
         </p>
 
-        <h3 className="mt-1 line-clamp-2 min-h-[2.6em] text-[15px] font-semibold leading-snug text-[#0A0A0A]">
+        <h3 className="mt-1 line-clamp-2 min-h-[2.2em] text-[13px] font-semibold leading-snug text-[#0A0A0A]">
           <button
             type="button"
             onClick={() => navigate({ view: 'product', slug: product.slug })}
@@ -84,11 +84,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
           </button>
         </h3>
 
-        <div className="mt-auto flex items-baseline gap-2 pt-2 tabular-nums">
+        <div className="mt-1 flex items-baseline gap-2 pt-1 tabular-nums">
           {product.hasMultipleVariants && (
             <span className="text-xs font-medium text-neutral-500">From</span>
           )}
-          <span className="font-mono text-[15px] font-semibold text-[#0A0A0A]">
+          <span className="font-mono text-[13px] font-bold text-[#0A0A0A]">
             {product.price > 0 ? formatNaira(product.price) : 'Ask for price'}
           </span>
           {hasDiscount && product.compareAtPrice && (
