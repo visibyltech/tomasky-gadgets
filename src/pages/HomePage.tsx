@@ -222,25 +222,29 @@ export const HomePage: React.FC = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {categories.map((cat) => (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => navigate({ view: 'shop', category: cat.slug })}
-                className="group flex flex-col justify-between rounded-xl border border-[#E6E6E3] bg-[#F7F7F5] p-5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#0A0A0A] hover:bg-white"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-[#0A0A0A] transition group-hover:bg-[#F25C05] group-hover:text-white">
-                  {CATEGORY_ICONS[cat.slug]}
-                </div>
-                <div className="mt-6">
-                  <p className="text-base font-bold text-[#0A0A0A]">{cat.name}</p>
-                  <p className="mt-0.5 font-mono text-xs text-neutral-500 tabular-nums">
-                    {cat.count} products
-                  </p>
-                </div>
-              </button>
-            ))}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {categories.map((cat) => {
+              const categoryProduct = products.find((p) => p.category === cat.slug && (p.imageLarge || p.image));
+              const categoryImage = categoryProduct?.imageLarge || categoryProduct?.image;
+              return (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  onClick={() => navigate({ view: 'shop', category: cat.slug })}
+                  className="category-tile group relative flex min-h-[150px] flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-[#18191c] p-4 text-left shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:min-h-[180px] sm:p-5"
+                >
+                  {categoryImage && <img src={categoryImage} alt="" loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-110 group-hover:opacity-90" />}
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/5" />
+                  <span className="relative z-10 flex items-center justify-between gap-2 text-white">
+                    <span>
+                      <span className="block text-base font-extrabold tracking-tight sm:text-lg">{cat.name}</span>
+                      <span className="mt-1 block text-xs font-medium text-white/75">{cat.count} products</span>
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F25C05] text-white shadow-md transition group-hover:bg-white group-hover:text-[#F25C05]">{CATEGORY_ICONS[cat.slug]}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
