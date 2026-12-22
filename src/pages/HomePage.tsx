@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -59,6 +59,12 @@ export const HomePage: React.FC = () => {
 
   const activeHero = heroProducts[heroIdx] || heroProducts[0];
 
+  useEffect(() => {
+    if (heroProducts.length < 2) return;
+    const timer = window.setInterval(() => setHeroIdx((i) => (i + 1) % heroProducts.length), 4500);
+    return () => window.clearInterval(timer);
+  }, [heroProducts.length]);
+
   const brandNewCount = useMemo(() => products.filter((p) => p.condition === 'brand_new').length, [products]);
   const ukUsedCount = useMemo(() => products.filter((p) => p.condition === 'uk_used').length, [products]);
 
@@ -90,113 +96,32 @@ export const HomePage: React.FC = () => {
         {settings.promoBannerText}
       </div>
 
-      {/* HERO BANNER — Split Editorial Luxury Electronics Showcase */}
-      <section className="border-b border-[#E6E6E3] bg-[#0A0A0A] text-white">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-stretch gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-20">
-          {/* Left Copy Column */}
-          <div className="flex flex-col justify-center lg:col-span-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F25C05]">
-              Victoria Island, Lagos · {products.length} Devices in Catalog
-            </p>
-            <h1 className="mt-4 max-w-xl text-balance text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {settings.heroTitle}
-            </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-neutral-300 sm:text-lg">
-              {settings.heroSubtitle}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate({ view: 'shop' })}
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#F25C05] px-6 text-sm font-semibold text-white transition hover:bg-[#D94E00]"
-              >
-                Shop All Gadgets
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate({ view: 'installments' })}
-                className="inline-flex h-12 items-center gap-2 rounded-lg border border-neutral-700 bg-[#161618] px-6 text-sm font-semibold text-white transition hover:border-white"
-              >
-                Pay Small Small
-              </button>
-            </div>
-
-            {/* Quiet key figures */}
-            <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-neutral-800 pt-6 tabular-nums">
-              <div>
-                <p className="font-mono text-2xl font-bold text-white">{brandNewCount}</p>
-                <p className="mt-0.5 text-xs text-neutral-400">Brand New</p>
-              </div>
-              <div>
-                <p className="font-mono text-2xl font-bold text-white">{ukUsedCount}</p>
-                <p className="mt-0.5 text-xs text-neutral-400">UK Used Graded</p>
-              </div>
-              <div>
-                <p className="font-mono text-2xl font-bold text-[#F25C05]">₦5k+</p>
-                <p className="mt-0.5 text-xs text-neutral-400">Installment Start</p>
-              </div>
-            </div>
+      {/* PRODUCT HERO SLIDESHOW — bright, compact, real catalog imagery */}
+      <section className="relative isolate overflow-hidden border-b border-orange-100 bg-gradient-to-r from-[#fff4e8] via-white to-[#ffe1c6] text-[#151515]">
+        {activeHero && (
+          <div key={activeHero.slug} className="absolute inset-0 -z-10">
+            <img src={activeHero.imageLarge || activeHero.image} alt="" className="h-full w-full object-contain object-right opacity-35 transition-opacity duration-700 sm:object-cover sm:object-right" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#fff7ed] via-[#fff7ed]/90 to-white/25" />
           </div>
-
-          {/* Right Product Spotlight Column */}
-          {activeHero && (
-            <div className="flex flex-col justify-between lg:col-span-6">
-              <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-2xl bg-[#F7F7F5] p-6 text-[#0A0A0A] sm:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-semibold text-neutral-500">
-                      {activeHero.brand} · {activeHero.condition === 'uk_used' ? 'UK Used' : 'Brand New'}
-                    </p>
-                    <h2 className="mt-1 max-w-md text-xl font-bold tracking-tight text-[#0A0A0A] sm:text-2xl">
-                      {activeHero.name}
-                    </h2>
-                  </div>
-                  <span className="shrink-0 font-mono text-lg font-bold text-[#0A0A0A] tabular-nums">
-                    {formatNaira(activeHero.price)}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => navigate({ view: 'product', slug: activeHero.slug })}
-                  className="group my-6 flex h-[260px] w-full items-center justify-center sm:h-[320px]"
-                >
-                  <img
-                    src={activeHero.imageLarge || activeHero.image}
-                    alt={activeHero.name}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.05]"
-                  />
-                </button>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E6E3] pt-4">
-                  <div className="flex items-center gap-1.5">
-                    {heroProducts.map((hp, i) => (
-                      <button
-                        key={hp.slug}
-                        type="button"
-                        onClick={() => setHeroIdx(i)}
-                        aria-label={`Spotlight ${hp.name}`}
-                        className={`h-2 rounded-full transition-all ${
-                          i === heroIdx ? 'w-7 bg-[#F25C05]' : 'w-2 bg-neutral-300 hover:bg-neutral-400'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => navigate({ view: 'product', slug: activeHero.slug })}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A0A0A] transition hover:text-[#F25C05]"
-                  >
-                    View specifications
-                    <ArrowUpRight className="h-4 w-4" />
-                  </button>
-                </div>
+        )}
+        <div className="mx-auto flex min-h-[300px] max-w-[1440px] items-center px-4 py-8 sm:min-h-[350px] sm:px-6 sm:py-10 lg:px-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#d94e00]">Tomasky Gadgets · Victoria Island, Lagos</p>
+            <h1 className="mt-3 max-w-xl text-balance text-3xl font-extrabold leading-tight tracking-tight text-[#151515] sm:text-5xl">{settings.heroTitle}</h1>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-neutral-700 sm:text-base">{settings.heroSubtitle}</p>
+            {activeHero && <div className="mt-4 rounded-xl border border-white/70 bg-white/75 px-4 py-2.5 shadow-sm backdrop-blur-sm">
+              <p className="text-xs font-semibold text-[#d94e00]">{activeHero.brand} · {activeHero.condition === 'uk_used' ? 'UK Used' : 'Brand New'}</p>
+              <p className="mt-0.5 text-sm font-bold text-[#171717] sm:text-base">{activeHero.name} <span className="ml-2 font-mono text-[#d94e00]">{formatNaira(activeHero.price)}</span></p>
+            </div>}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => navigate({ view: 'shop' })} className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#f25c05] px-5 text-sm font-bold text-white shadow-md transition hover:bg-[#d94e00]">Shop All Gadgets <ArrowRight className="h-4 w-4" /></button>
+              <button type="button" onClick={() => navigate({ view: 'installments' })} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#e7b58e] bg-white/90 px-5 text-sm font-bold text-[#252525] transition hover:border-[#f25c05]">Pay Small Small</button>
+              <div className="ml-1 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-2">
+                {heroProducts.map((hp, i) => <button key={hp.slug} type="button" onClick={() => setHeroIdx(i)} aria-label={`Show ${hp.name}`} className={`h-2 rounded-full transition-all ${i === heroIdx ? 'w-6 bg-[#f25c05]' : 'w-2 bg-neutral-400'}`} />)}
               </div>
             </div>
-          )}
+            <p className="mt-4 text-xs font-medium text-neutral-600">{products.length} gadgets · Brand New & UK Used · Flexible payment options</p>
+          </div>
         </div>
       </section>
 
