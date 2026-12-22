@@ -475,34 +475,30 @@ export const CheckoutPage: React.FC = () => {
                 {[
                   {
                     id: 'paystack' as PaymentMethod,
-                    title: 'Paystack (Card, Bank Transfer, USSD)',
-                    desc: gatewayConfig.paystackConfigured
-                      ? 'Official live Paystack checkout with server-side verification.'
-                      : 'Official Paystack API wired. Add PAYSTACK_SECRET_KEY in server secrets to activate live charges.',
+                    title: 'Paystack',
+                    desc: 'Card, bank transfer or USSD. Pay securely online.',
                   },
                   {
                     id: 'credpal' as PaymentMethod,
-                    title: 'CredPal Buy Now, Pay Later',
-                    desc: gatewayConfig.credpalConfigured
-                      ? 'Official CredPal merchant BNPL checkout.'
-                      : 'Official CredPal API wired. Add CREDPAL_API_KEY & CREDPAL_SECRET_KEY to enable live financing.',
+                    title: 'CredPal · Buy Now, Pay Later',
+                    desc: 'Split your purchase into flexible payments.',
                     disabled: totalAmount < INSTALLMENT_MIN_PRICE,
                   },
                   {
                     id: 'pay_small_small' as PaymentMethod,
-                    title: 'Pay Small Small (Daily / Weekly / Monthly)',
-                    desc: 'Spread payments from ₦5,000 with full fee schedule before admin approval.',
+                    title: 'Pay Small Small',
+                    desc: 'Daily, weekly or monthly plans from ₦5,000.',
                     disabled: cartSubtotal < INSTALLMENT_MIN_PRICE,
                   },
                   {
                     id: 'pay_on_pickup' as PaymentMethod,
-                    title: 'Reserve & Pay at VI Showroom',
-                    desc: 'Inspect the device at No. 5 Saka Tinubu Street and complete payment in-store.',
+                    title: 'Reserve at Showroom',
+                    desc: 'See your gadget in person and pay in-store.',
                   },
                 ].map((m) => (
                   <label
                     key={m.id}
-                    className={`flex min-h-[130px] cursor-pointer items-start gap-2 rounded-xl border p-2.5 transition sm:min-h-[118px] sm:gap-3 sm:p-4 ${
+                    className={`flex min-h-[112px] cursor-pointer items-start gap-2 rounded-xl border p-3 transition sm:min-h-[104px] sm:gap-3 sm:p-4 ${
                       paymentMethod === m.id
                         ? 'border-[#F25C05] bg-[#FFF6F0]'
                         : 'border-[#E6E6E3] hover:border-[#0A0A0A]'
@@ -517,8 +513,8 @@ export const CheckoutPage: React.FC = () => {
                       className="mt-1 h-4 w-4 accent-[#F25C05]"
                     />
                     <div className="flex-1">
-                      <p className="text-xs font-bold leading-snug text-[#0A0A0A] sm:text-sm">{m.title}</p>
-                      <p className="mt-0.5 text-xs text-neutral-600">{m.desc}</p>
+                      <p className="text-[13px] font-bold leading-snug text-[#0A0A0A] sm:text-sm">{m.title}</p>
+                      <p className="mt-1 text-[11px] leading-snug text-neutral-600 sm:text-xs">{m.desc}</p>
                     </div>
                   </label>
                 ))}
