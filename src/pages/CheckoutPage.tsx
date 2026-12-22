@@ -471,7 +471,7 @@ export const CheckoutPage: React.FC = () => {
             {/* Payment Method */}
             <div className="rounded-2xl border border-[#E6E6E3] bg-white p-6">
               <h2 className="text-base font-bold text-[#0A0A0A]">3. Payment Method</h2>
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {[
                   {
                     id: 'paystack' as PaymentMethod,
@@ -502,7 +502,7 @@ export const CheckoutPage: React.FC = () => {
                 ].map((m) => (
                   <label
                     key={m.id}
-                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
+                    className={`flex min-h-[118px] cursor-pointer items-start gap-3 rounded-xl border p-3 transition sm:p-4 ${
                       paymentMethod === m.id
                         ? 'border-[#F25C05] bg-[#FFF6F0]'
                         : 'border-[#E6E6E3] hover:border-[#0A0A0A]'
