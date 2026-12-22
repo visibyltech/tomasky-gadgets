@@ -399,7 +399,7 @@ export const InstallmentsPage: React.FC<InstallmentsPageProps> = ({ initialProdu
                   ? 'Submitting Application…'
                   : user
                     ? 'Submit Application for Review'
-                    : 'Sign In & Submit Application'}
+                    : 'Sign In & Pay'}
               </button>
             </div>
           </form>
