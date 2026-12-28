@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { addDoc, collection, doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { addDoc, collection, doc, serverTimestamp, setDoc } from '../lib/supabase-data';
 import { CheckCircle2, Info, Search, ShieldCheck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { db, handleFirestoreError, OperationType } from '../lib/supabase';
 import {
   buildPlanNumber,
   calculateInstallmentPlan,
