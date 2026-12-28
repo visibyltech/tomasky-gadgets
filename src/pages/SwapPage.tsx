@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { addDoc, collection, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { addDoc, collection, serverTimestamp, updateDoc } from '../lib/supabase-data';
+import { ref, uploadBytes, getDownloadURL } from '../lib/supabase-storage';
 import { ArrowLeft, Smartphone, ShieldCheck, Camera } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { db, storage } from '../lib/firebase';
+import { db, storage } from '../lib/supabase';
 
 export const SwapPage: React.FC = () => {
   const { user, authReady, signInWithGoogle, notify, navigate } = useStore();
