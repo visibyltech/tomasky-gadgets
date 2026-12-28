@@ -306,7 +306,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const signInWithGoogle = useCallback(async (): Promise<User | null> => {
     try {
-      await supabaseGoogleSignIn();\n      const cred = { user: auth.currentUser };
+      await supabaseGoogleSignIn();
+      const cred = { user: auth.currentUser };
       notify(`Welcome back, ${cred.user.displayName || cred.user.email}`, 'dark');
       return cred.user;
     } catch (err: any) {
