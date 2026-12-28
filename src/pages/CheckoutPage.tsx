@@ -112,6 +112,10 @@ export const CheckoutPage: React.FC = () => {
       notify('Please upload your bank transfer receipt before placing the order.', 'error');
       return;
     }
+    if (paymentMethod === 'bank_transfer' && receiptFile && (receiptFile.size > 5 * 1024 * 1024 || !['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].includes(receiptFile.type))) {
+      notify('Receipt must be a JPG, PNG, WEBP, or PDF file under 5 MB.', 'error');
+      return;
+    }
 
     if (paymentMethod === 'pay_small_small') {
       navigate({ view: 'installments', productSlug: cart[0].slug });
