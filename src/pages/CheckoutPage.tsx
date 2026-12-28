@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { addDoc, collection, doc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { addDoc, collection, doc, getDoc, serverTimestamp, updateDoc } from '../lib/supabase-data';
+import { getDownloadURL, ref, uploadBytes } from '../lib/supabase-storage';
 import { AlertCircle, CheckCircle2, CreditCard, MessageCircle, ShieldCheck, Store, Truck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { db, storage, handleFirestoreError, OperationType } from '../lib/firebase';
+import { db, storage, handleFirestoreError, OperationType } from '../lib/supabase';
 import {
   buildOrderNumber,
   buildWhatsAppLink,
