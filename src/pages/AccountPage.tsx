@@ -9,10 +9,10 @@ import {
   serverTimestamp,
   updateDoc,
   where,
-} from 'firebase/firestore';
+} from '../lib/supabase-data';
 import { Calendar, CreditCard, LogOut, Package, User as UserIcon } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { db, handleFirestoreError, OperationType } from '../lib/supabase';
 import { formatNaira } from '../lib/format';
 import type { InstallmentPaymentRow, InstallmentPlanRecord, OrderRecord } from '../types/store';
 
