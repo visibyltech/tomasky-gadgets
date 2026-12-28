@@ -1,0 +1,36 @@
+name: Build Supabase-ready source ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/source-zip.yml'
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'bun.lock'
+      - 'server.ts'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - '.env.example'
+
+permissions:
+  contents: read
+
+jobs:
+  package-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full repository
+        uses: actions/checkout@v4
+      - name: Create clean project ZIP
+        run: |
+          zip -r tomasky-gadgets-supabase-ready.zip . \
+            -x '.git/*' 'node_modules/*' 'dist/*' 'server.js' '.env' '.env.local' '.vercel/*'
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tomasky-gadgets-supabase-ready
+          path: tomasky-gadgets-supabase-ready.zip
+          retention-days: 14
