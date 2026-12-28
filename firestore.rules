@@ -27,7 +27,7 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
     function isBootstrapAdmin() {
-      return isVerified() && request.auth.token.email == 'usitakatelvin@gmail.com';
+      return isVerified() && request.auth.token.email == 'tomaskygadgets@gmail.com';
     }
     function isAdmin() {
       return isBootstrapAdmin() || (
@@ -70,7 +70,7 @@ service cloud.firestore {
           'orderNumber', 'userId', 'customerName', 'customerEmail', 'customerPhone',
           'deliveryMethod', 'deliveryAddress', 'deliveryZone', 'itemsCount', 'items',
           'subtotal', 'discountCode', 'discountAmount', 'shippingFee', 'totalAmount',
-          'paymentMethod', 'paymentReference', 'paymentStatus', 'fulfillmentStatus',
+          'paymentMethod', 'paymentReference', 'paymentReceiptUrl', 'paymentReceiptName', 'paymentStatus', 'fulfillmentStatus',
           'notes', 'createdAt', 'updatedAt'
         ])
         && data.orderNumber is string && data.orderNumber.size() >= 3 && data.orderNumber.size() <= 40
@@ -88,8 +88,10 @@ service cloud.firestore {
         && data.discountAmount is number && data.discountAmount >= 0 && data.discountAmount <= 50000000
         && data.shippingFee is number && data.shippingFee >= 0 && data.shippingFee <= 500000
         && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 200500000
-        && data.paymentMethod in ['paystack', 'credpal', 'pay_small_small', 'pay_on_pickup']
+        && data.paymentMethod in ['paystack', 'bank_transfer', 'credpal', 'pay_small_small', 'pay_on_pickup']
         && (!('paymentReference' in data) || (data.paymentReference is string && data.paymentReference.size() <= 120))
+        && (!('paymentReceiptUrl' in data) || (data.paymentReceiptUrl is string && data.paymentReceiptUrl.size() <= 2000))
+        && (!('paymentReceiptName' in data) || (data.paymentReceiptName is string && data.paymentReceiptName.size() <= 180))
         && data.paymentStatus in ['pending', 'awaiting_verification', 'paid', 'failed', 'refunded']
         && data.fulfillmentStatus in ['placed', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled']
         && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
