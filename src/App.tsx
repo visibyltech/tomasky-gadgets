@@ -13,6 +13,7 @@ import { InstallmentsPage } from './pages/InstallmentsPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ShopPage } from './pages/ShopPage';
 import { SupportPage } from './pages/SupportPage';
+import { SwapPage } from './pages/SwapPage';
 
 const AppShell: React.FC = () => {
   const { route } = useStore();
@@ -42,6 +43,9 @@ const AppShell: React.FC = () => {
       break;
     case 'support':
       page = <SupportPage />;
+      break;
+    case 'swap':
+      page = <SwapPage />;
       break;
   }
 
