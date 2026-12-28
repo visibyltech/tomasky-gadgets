@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { addDoc, collection, doc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { AlertCircle, CheckCircle2, CreditCard, MessageCircle, ShieldCheck, Store, Truck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { db, storage, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
   buildOrderNumber,
   buildWhatsAppLink,
@@ -34,6 +35,7 @@ export const CheckoutPage: React.FC = () => {
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [notes, setNotes] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('paystack');
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
 
   const [promoInput, setPromoInput] = useState('');
   const [appliedDiscount, setAppliedDiscount] = useState<DiscountCodeRecord | null>(null);
@@ -103,6 +105,11 @@ export const CheckoutPage: React.FC = () => {
     e.preventDefault();
     if (cart.length === 0) {
       notify('Your shopping bag is empty.', 'error');
+      return;
+    }
+
+    if (paymentMethod === 'bank_transfer' && !receiptFile) {
+      notify('Please upload your bank transfer receipt before placing the order.', 'error');
       return;
     }
 
@@ -243,6 +250,19 @@ export const CheckoutPage: React.FC = () => {
         gatewayNotice =
           data.message ||
           'CredPal live merchant credentials are not configured yet. Financing approval has NOT been simulated; your order is saved as Pending.';
+      } else if (paymentMethod === 'bank_transfer') {
+        if (!receiptFile) throw new Error('Bank transfer receipt is required.');
+        const receiptRef = ref(storage, `payment-receipts/${currentUser.uid}/${orderRef.id}/${Date.now()}-${receiptFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`);
+        await uploadBytes(receiptRef, receiptFile, { contentType: receiptFile.type });
+        const receiptUrl = await getDownloadURL(receiptRef);
+        await updateDoc(doc(db, 'orders', orderRef.id), {
+          paymentStatus: 'awaiting_verification',
+          paymentReference: 'BANK-TRANSFER-RECEIPT-UPLOADED',
+          paymentReceiptUrl: receiptUrl,
+          paymentReceiptName: receiptFile.name.slice(0, 180),
+          updatedAt: serverTimestamp(),
+        });
+        gatewayNotice = 'Your bank transfer receipt has been submitted. Your order will be confirmed after the admin verifies the payment.';
       } else {
         gatewayNotice =
           'Your reservation is recorded for pickup and inspection at No. 5 Saka Tinubu Street, Victoria Island, Lagos.';
@@ -342,7 +362,7 @@ export const CheckoutPage: React.FC = () => {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <h1 className="text-3xl font-extrabold tracking-tight text-[#0A0A0A]">Checkout</h1>
         <p className="mt-1 text-sm text-neutral-600">
-          Secure Nigerian checkout via Paystack, CredPal BNPL, Pay Small Small, or Showroom Pickup.
+          Choose Paystack, direct bank transfer with receipt upload, CredPal BNPL, Pay Small Small, or showroom pickup.
         </p>
 
         <form onSubmit={handlePlaceOrder} className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -485,6 +505,11 @@ export const CheckoutPage: React.FC = () => {
                     disabled: totalAmount < INSTALLMENT_MIN_PRICE,
                   },
                   {
+                    id: 'bank_transfer' as PaymentMethod,
+                    title: 'Direct Bank Transfer',
+                    desc: 'Transfer to Tomasky Gadgets and upload your payment receipt.',
+                  },
+                  {
                     id: 'pay_small_small' as PaymentMethod,
                     title: 'Pay Small Small',
                     desc: 'Daily, weekly or monthly plans from ₦5,000.',
@@ -519,6 +544,26 @@ export const CheckoutPage: React.FC = () => {
                   </label>
                 ))}
               </div>
+              {paymentMethod === 'bank_transfer' && (
+                <div className="mt-5 rounded-xl border border-orange-200 bg-orange-50 p-4">
+                  <h3 className="text-sm font-bold text-[#0A0A0A]">Bank Transfer Details</h3>
+                  <div className="mt-2 space-y-1 text-sm text-neutral-700">
+                    <p><span className="font-semibold">Bank:</span> Fidelity Bank</p>
+                    <p><span className="font-semibold">Account Name:</span> TOMASKY GADGETS</p>
+                    <p><span className="font-semibold">Account Number:</span> 5601195624</p>
+                    <p className="mt-2 font-bold">Transfer exactly {formatNaira(totalAmount)} and upload your receipt below.</p>
+                  </div>
+                  <label className="mt-4 block text-xs font-semibold text-[#0A0A0A]">Payment Receipt (image or PDF) *</label>
+                  <input
+                    required
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    onChange={(e) => setReceiptFile(e.target.files?.[0] || null)}
+                    className="mt-2 block w-full rounded-lg border border-orange-200 bg-white p-2 text-sm"
+                  />
+                  <p className="mt-1 text-[11px] text-neutral-600">Maximum 5 MB. Order remains pending until payment is verified.</p>
+                </div>
+              )}
             </div>
           </div>
 
