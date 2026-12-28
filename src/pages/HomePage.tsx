@@ -111,7 +111,8 @@ export const HomePage: React.FC = () => {
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-neutral-700 sm:text-base">{settings.heroSubtitle}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => navigate({ view: 'shop' })} className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#f25c05] px-5 text-sm font-bold text-white shadow-md transition hover:bg-[#d94e00]">Shop All Gadgets <ArrowRight className="h-4 w-4" /></button>
-              <button type="button" onClick={() => navigate({ view: 'installments' })} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#e7b58e] bg-white/90 px-5 text-sm font-bold text-[#252525] transition hover:border-[#f25c05]">Pay Small Small</button>
+              <button type="button" onClick={() => navigate({ view: 'installments' })} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#e7b58e] bg-white/90 px-5 text-sm font-bold text-[#252525] transition hover:border-[#f25c05]" >Pay Small Small</button>
+              <button type="button" onClick={() => navigate({ view: 'swap' })} className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#F25C05] bg-[#fff7ed] px-5 text-sm font-bold text-[#D94E00] transition hover:bg-[#F25C05] hover:text-white">Swap Your Phone <Smartphone className="h-4 w-4" /></button>
             </div>
           </div>
         </div>
