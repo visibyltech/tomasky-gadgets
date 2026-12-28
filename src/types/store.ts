@@ -88,7 +88,7 @@ export interface ShippingZone {
   fee: number;
 }
 
-export type PaymentMethod = 'paystack' | 'credpal' | 'pay_small_small' | 'pay_on_pickup';
+export type PaymentMethod = 'paystack' | 'bank_transfer' | 'credpal' | 'pay_small_small' | 'pay_on_pickup';
 export type PaymentStatus = 'pending' | 'awaiting_verification' | 'paid' | 'failed' | 'refunded';
 export type FulfillmentStatus = 'placed' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
 
@@ -118,6 +118,8 @@ export interface OrderRecord {
   totalAmount: number;
   paymentMethod: PaymentMethod;
   paymentReference?: string;
+  paymentReceiptUrl?: string;
+  paymentReceiptName?: string;
   paymentStatus: PaymentStatus;
   fulfillmentStatus: FulfillmentStatus;
   notes?: string;
