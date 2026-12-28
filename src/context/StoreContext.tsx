@@ -1,9 +1,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { collection, doc, getDoc, getDocs, limit, serverTimestamp, setDoc } from 'firebase/firestore';
+import { onAuthStateChanged, signInWithGoogle as supabaseGoogleSignIn, signOutUser, type User } from '../lib/supabase';
+import { collection, doc, getDoc, getDocs, limit, serverTimestamp, setDoc } from '../lib/supabase-data';
 import rawCatalog from '../data/catalog.json';
 import storefrontMeta from '../data/storefront.json';
-import { auth, db, googleProvider, handleFirestoreError, OperationType, testFirestoreConnection } from '../lib/firebase';
+import { auth, db, handleFirestoreError, OperationType, testFirestoreConnection } from '../lib/supabase';
 import { BOOTSTRAP_ADMIN_EMAIL, DEFAULT_STORE_SETTINGS } from '../lib/format';
 import type {
   AppRoute,
@@ -306,7 +306,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const signInWithGoogle = useCallback(async (): Promise<User | null> => {
     try {
-      const cred = await signInWithPopup(auth, googleProvider);
+      await supabaseGoogleSignIn();\n      const cred = { user: auth.currentUser };
       notify(`Welcome back, ${cred.user.displayName || cred.user.email}`, 'dark');
       return cred.user;
     } catch (err: any) {
@@ -318,7 +318,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [notify]);
 
   const logout = useCallback(async () => {
-    await signOut(auth);
+    await signOutUser();
     setProfile(null);
     setIsAdmin(false);
     notify('You have been signed out.', 'dark');
