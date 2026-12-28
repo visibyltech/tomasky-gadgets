@@ -247,4 +247,5 @@ export type AppRoute =
   | { view: 'checkout' }
   | { view: 'account'; tab?: 'orders' | 'installments' | 'profile' }
   | { view: 'admin'; tab?: 'overview' | 'products' | 'orders' | 'installments' | 'transactions' | 'customers' | 'messages' | 'settings' }
-  | { view: 'support' };
+  | { view: 'support' }
+  | { view: 'swap' };
