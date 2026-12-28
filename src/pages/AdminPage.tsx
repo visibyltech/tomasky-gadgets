@@ -9,7 +9,7 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
-} from 'firebase/firestore';
+} from '../lib/supabase-data';
 import {
   CreditCard,
   LayoutDashboard,
@@ -26,7 +26,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { db, handleFirestoreError, OperationType } from '../lib/supabase';
 import { formatNaira } from '../lib/format';
 import type {
   CategorySlug,
