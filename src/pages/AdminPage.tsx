@@ -729,6 +729,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ initialTab = 'overview' })
                       <p className="text-[11px] uppercase text-neutral-500">
                         {ord.paymentMethod.replace(/_/g, ' ')} {ord.paymentReference ? `· ${ord.paymentReference}` : ''}
                       </p>
+                      {ord.paymentReceiptUrl && (
+                        <a href={ord.paymentReceiptUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex text-xs font-semibold text-blue-700 underline">
+                          View uploaded bank transfer receipt{ord.paymentReceiptName ? ` · ${ord.paymentReceiptName}` : ''}
+                        </a>
+                      )}
                     </div>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-3 border-t border-[#E6E6E3] pt-4">
