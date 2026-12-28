@@ -2,7 +2,7 @@ import type { InstallmentFrequency, ShippingZone, StoreSettings } from '../types
 
 export const OFFICIAL_LOGO_URL = '/assets/aistudio/file_000000005eb882108026db1c3575b307_09c5f8f8.png';
 
-export const BOOTSTRAP_ADMIN_EMAIL = 'usitakatelvin@gmail.com';
+export const BOOTSTRAP_ADMIN_EMAIL = 'tomaskygadgets@gmail.com';
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   businessName: 'Tomasky Gadgets & Accessories',
