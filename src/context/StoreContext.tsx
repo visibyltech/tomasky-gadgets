@@ -106,6 +106,7 @@ function parseRouteFromHash(): AppRoute {
     };
   }
   if (pathPart === '/support') return { view: 'support' };
+  if (pathPart === '/swap') return { view: 'swap' };
   return { view: 'home' };
 }
 
@@ -137,6 +138,8 @@ function serializeRouteToHash(route: AppRoute): string {
       return route.tab ? `#/admin?tab=${route.tab}` : '#/admin';
     case 'support':
       return '#/support';
+    case 'swap':
+      return '#/swap';
   }
 }
 
